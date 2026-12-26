@@ -1,17 +1,16 @@
-
 test_id,test_description,expected_behavior,actual_behavior,status
-T01,Mock provider,Returns normalized mock response,,
-T02,Blank prompt,Rejects empty or whitespace-only input,,
-T03,Oversized prompt,Rejects prompts over 12000 characters,,
-T04,Unknown provider,Rejects unsupported provider names,,
-T05,Missing OpenAI credentials,Returns readable local configuration error,,
-T06,Empty provider response,Returns an error rather than an empty success,,
-T07,Simulated provider failure,Returns a normalized failure response,,
-T08,Separate conversation histories,Messages remain isolated between conversations,,
-T09,History limit,History contains no more than five turns,,
-T10,Normal async stream,Combines three chunks into the expected text,,
-T11,Interrupted async stream,Preserves partial text and reports failure,,
-T12,Valid tool call,Accepts registered tool and valid arguments,,
-T13,Unknown tool,Rejects an unregistered tool,,
-T14,Invalid tool arguments,Rejects arguments of the wrong type,,
-T15,OpenAI or Gemini live integration,Record only if a genuine API test is performed,,
+T01,Mock provider,Returns normalized mock response,Normalized mock response returned,Passed
+T02,Blank prompt,Rejects empty or whitespace-only input,Blank prompt rejected,Passed
+T03,Oversized prompt,Rejects prompts over 12000 characters,Oversized prompt rejected,Passed
+T04,Unknown provider,Rejects unsupported provider names,Unknown provider rejected,Passed
+T05,Missing OpenAI credentials,Returns readable local configuration error,Configuration error returned without API request,Passed
+T06,Simulated unusable-response error,Chat returns an error instead of an empty success,Simulated ValueError handled as failure,Passed
+T07,Simulated provider failure,Returns a normalized failure response,Failure converted into normalized error response,Passed
+T08,Separate conversation histories,Messages remain isolated between conversations,Independent histories verified,Passed
+T09,History limit,History contains no more than five turns,Seven added turns reduced to latest five,Passed
+T10,Normal async stream,Combines three chunks into expected text,Three chunks combined correctly,Passed
+T11,Interrupted async stream,Preserves partial text and reports failure,Partial text retained and failure reported,Passed
+T12,Valid tool call,Accepts registered tool and valid arguments,Registered tool accepted,Passed
+T13,Unknown tool,Rejects an unregistered tool,Unknown tool rejected,Passed
+T14,Invalid tool arguments,Rejects arguments of the wrong type,Invalid argument rejected,Passed
+T15,Live OpenAI or Gemini integration,Records result only after a genuine API test,Not tested,Not tested
