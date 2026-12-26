@@ -1,0 +1,17 @@
+
+test_id,test_description,expected_behavior,actual_behavior,status
+T01,Mock provider,Returns normalized mock response,,
+T02,Blank prompt,Rejects empty or whitespace-only input,,
+T03,Oversized prompt,Rejects prompts over 12000 characters,,
+T04,Unknown provider,Rejects unsupported provider names,,
+T05,Missing OpenAI credentials,Returns readable local configuration error,,
+T06,Empty provider response,Returns an error rather than an empty success,,
+T07,Simulated provider failure,Returns a normalized failure response,,
+T08,Separate conversation histories,Messages remain isolated between conversations,,
+T09,History limit,History contains no more than five turns,,
+T10,Normal async stream,Combines three chunks into the expected text,,
+T11,Interrupted async stream,Preserves partial text and reports failure,,
+T12,Valid tool call,Accepts registered tool and valid arguments,,
+T13,Unknown tool,Rejects an unregistered tool,,
+T14,Invalid tool arguments,Rejects arguments of the wrong type,,
+T15,OpenAI or Gemini live integration,Record only if a genuine API test is performed,,

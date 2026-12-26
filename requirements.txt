@@ -1,0 +1,5 @@
+
+# Core mock-mode implementation uses Python standard-library modules.
+# Optional packages for real provider API calls:
+openai
+google-genai
